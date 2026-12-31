@@ -238,6 +238,31 @@ body[data-view=thread] .crumb b{font-size:13px}
 #thread36 .thLimit36 tbody th small{max-height:none;line-height:1.15}
 #thread36 .thChamferValues36>div{flex-wrap:nowrap}
 }
+</style><style>/* PIT v37: inline, touch-scrollable ISO selectors */
+#isoFields input[type=hidden]{display:none!important}
+#isoFields .wheelField37{min-width:0}
+#isoFields .wheelFrame37{position:relative;overflow:hidden;border:1px solid #c7d7e0;border-radius:10px;background:#f6fafb;isolation:isolate;--wheel-row:32px}
+#isoFields .wheelMark37{position:absolute;top:calc(var(--wheel-row));left:3px;right:3px;height:var(--wheel-row);border-radius:6px;background:#dceeea;border:1px solid #a7d1c9;pointer-events:none;z-index:-1}
+#isoFields .wheel37{box-sizing:border-box;height:calc(var(--wheel-row)*3);padding:var(--wheel-row) 0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;user-select:none;cursor:ns-resize;position:relative}
+#isoFields .wheel37::-webkit-scrollbar{display:none}
+#isoFields .wheel37:focus-visible{outline:2px solid #137c72;outline-offset:-2px;border-radius:9px}
+#isoFields .wheelRow37{height:var(--wheel-row);line-height:var(--wheel-row);scroll-snap-align:center;text-align:center;white-space:nowrap;font-size:15px;font-weight:500;color:#788b99;pointer-events:auto}
+#isoFields .wheelRow37.picked37{font-size:21px;font-weight:750;color:#006356}
+#isoFields .kind37{display:flex;padding:3px;border:1px solid #c7d7e0;border-radius:8px;align-items:stretch;background:#eef3f6;min-height:43px;gap:3px}
+#isoFields .kind37 button{white-space:nowrap;flex:1;background:transparent;border:none;border-radius:5px;font-weight:650;font-size:14px;color:#597080;padding:4px 5px}
+#isoFields .kind37 button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #15384d20;color:#143a4f}
+#isoFields .fitWheels37{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#isoFields .wheelPair37{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#isoFields .fitHead37{font-weight:750;font-size:14px;color:#254c60;margin:1px 0 3px}
+#isoFields .fitWheels37 label{font-size:12px}
+@media(max-width:760px){
+ #isoFields .wheelFrame37{--wheel-row:30px}
+ #isoFields .kind37{min-height:40px}
+ #isoFields .kind37 button{font-size:clamp(11px,3.3vw,14px);padding:2px 3px}
+ #isoFields .fitWheels37{gap:7px}
+ #isoFields .fitWheels37 label{font-size:10px}
+ #isoFields .fitWheels37 .wheelRow37.picked37{font-size:19px}
+}
 </style></head>
 <body>
 <div class="layout">
@@ -245,7 +270,7 @@ body[data-view=thread] .crumb b{font-size:13px}
 <a href="#home" class="brand"><div class="brandmark"><span>П</span><span>И</span><span>Т</span></div><div class="brandtext">ООО «ПИТ»<small>ПРОМЫШЛЕННЫЕ ИННОВАЦИОННЫЕ ТЕХНОЛОГИИ</small></div></a>
 <div class="overline nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
 <nav id="nav" aria-label="Разделы"></nav>
-<div class="sidefoot"><div class="location"><span class="locdot"></span> г. Выкса</div><small>Промышленные инновационные<br>технологии</small><span class="side-version">Инженерный портал · v36</span></div>
+<div class="sidefoot"><div class="location"><span class="locdot"></span> г. Выкса</div><small>Промышленные инновационные<br>технологии</small><span class="side-version">Инженерный портал · v37</span></div>
 </aside><div id="mobileShade" aria-hidden="true"></div>
 <div class="main">
 <header class="topbar"><div class="top-left"><button id="menu" class="menu" aria-label="Меню">☰</button><span class="crumb">ПИТ <span>/</span> <b id="crumb">Рабочий стол</b></span></div><div class="top-right"><span class="top-date" id="date"></span><span class="tag">ЧПУ · CAM · ОТК</span></div></header>
@@ -576,13 +601,58 @@ function iso(){
 page("Допуски и посадки","Расчёт предельных размеров по ГОСТ 25346-2013.",'<div id="compactISO">'+tabs("isoTabs",[["single","Один размер"],["fit","Посадка"]],isoMode)+'<section class="isoCard"><div id="isoFields" class="field-grid"></div><div id="output" aria-live="polite"></div></section><details class="details"><summary>Диапазоны и ГОСТ</summary><p>H/h и JS/js до 3150 мм, IT5–IT18. D/E/F/G, d/e/f/g до 250 мм. k/m/n/p только IT6 до 250 мм. Другие поля пока не включены.</p><p>Допуск размера не задаёт автоматически допуск биения, формы или расположения.</p><a href="https://gostpdf.ru/cont/files/25346-2013/gost-25346-2013.3277.pdf" target="_blank" rel="noopener">ГОСТ 25346-2013, таблица 1 и таблицы основных отклонений</a></details></div>');
 bindTabs("isoTabs",m=>{isoMode=m;iso()});renderIsoFields()
 }
+function isoWheel(id,label,options,selected){
+ const rows=options.map(o=>Array.isArray(o)?o:[o,o]);
+ const value=rows.some(o=>String(o[0])===String(selected))?selected:rows[0][0];
+ return '<div class="field wheelField37"><label id="'+id+'Label">'+label+'</label><input id="'+id+'" type="hidden" value="'+esc(value)+'"><div class="wheelFrame37"><div class="wheelMark37" aria-hidden="true"></div><div class="wheel37" data-wheel="'+id+'" role="spinbutton" tabindex="0" aria-labelledby="'+id+'Label" aria-valuemin="1" aria-valuemax="'+rows.length+'">'+rows.map(([v,l])=>'<div class="wheelRow37'+(String(v)===String(value)?' picked37':'')+'" data-value="'+esc(v)+'" aria-hidden="true">'+esc(l)+'</div>').join('')+'</div></div></div>';
+}
+function initIsoWheel(w,changed){
+ const rows=Array.from(w.querySelectorAll('.wheelRow37')), hidden=$('#'+w.dataset.wheel), max=rows.length-1;
+ const step=()=>rows[0].getBoundingClientRect().height||32;
+ let index=Math.max(0,rows.findIndex(r=>r.dataset.value===hidden.value));
+ let mouseAt=0, mouseTop=0, dragging=false, moved=false;
+ function select(i,notify=true){
+  i=Math.max(0,Math.min(max,i));
+  const old=hidden.value;index=i;hidden.value=rows[i].dataset.value;
+  rows.forEach((r,j)=>r.classList.toggle('picked37',i===j));
+  w.setAttribute('aria-valuenow',String(i+1));w.setAttribute('aria-valuetext',rows[i].textContent);
+  if(notify&&old!==hidden.value)changed();
+ }
+ function move(i,smooth=false){
+  i=Math.max(0,Math.min(max,i));
+  if(smooth)w.scrollTo({top:i*step(),behavior:'smooth'});else w.scrollTop=i*step();
+  if(!smooth)select(i);
+ }
+ w.scrollTop=index*step();select(index,false);
+ w.addEventListener('scroll',()=>select(Math.round(w.scrollTop/step())),{passive:true});
+ w.addEventListener('click',e=>{if(moved){moved=false;return}const r=e.target.closest('.wheelRow37');if(r)move(rows.indexOf(r),true)});
+ w.addEventListener('keydown',e=>{const dest={ArrowUp:index-1,ArrowDown:index+1,PageUp:index-3,PageDown:index+3,Home:0,End:max}[e.key];if(dest!==undefined){e.preventDefault();move(dest)}});
+ w.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;mouseAt=e.clientY;mouseTop=w.scrollTop;dragging=true;moved=false});
+ w.addEventListener('pointermove',e=>{if(!dragging)return;if(Math.abs(e.clientY-mouseAt)>5){moved=true;w.style.scrollSnapType='none';w.setPointerCapture(e.pointerId);w.scrollTop=mouseTop+mouseAt-e.clientY}});
+ function release(e){if(!dragging)return;dragging=false;w.style.scrollSnapType='';if(moved)move(Math.round(w.scrollTop/step()));}
+ w.addEventListener('pointerup',release);w.addEventListener('pointercancel',release);w.addEventListener('pointerleave',e=>{if(!moved)dragging=false});
+}
 function renderIsoFields(){
-let p=isoPrefs,one=isoMode==='single',f=fld("idiam","Номинал",lastNominal,"мм",{type:"text"});
-f+=one?sel("kind","Деталь",[["hole","Отверстие"],["shaft","Вал"]],p.kind)+sel("field","Поле",p.kind==='hole'?holeFields:shaftFields,p.field)+sel("grade","Квалитет",grades,p.grade):sel("hole","Отверстие",holeFields,p.hole)+sel("hgrade","Квалитет",grades,p.hgrade)+sel("shaft","Вал",shaftFields,p.shaft)+sel("sgrade","Квалитет",grades,p.sgrade);
-let root=$('#isoFields');root.classList.toggle('pairISO',!one);root.innerHTML=f;
-let n=$('#idiam');n.inputMode='decimal';n.autocomplete='off';n.enterKeyHint='done';n.onkeydown=e=>{if(e.key==='Enter')n.blur()};
-if(one)$('#kind').onchange=()=>{$('#field').innerHTML=(str('kind')==='hole'?holeFields:shaftFields).map(x=>'<option>'+x+'</option>').join('')};
-onInput('#isoFields',()=>{lastNominal=n.value;root.querySelectorAll('select').forEach(el=>p[el.id]=el.value);calcIso()})
+ let p=isoPrefs,one=isoMode==='single';
+ let f=fld("idiam","Номинал",lastNominal,"мм",{type:"text"});
+ const holes=['D','E','F','G','H','JS'],shafts=['d','e','f','g','h','js','k','m','n','p'];
+ if(one){
+  f+='<div class="field"><label>Деталь</label><input type="hidden" id="kind" value="'+p.kind+'"><div class="kind37" role="group" aria-label="Деталь"><button type="button" data-kind="hole" aria-pressed="'+(p.kind==='hole')+'">Отверстие</button><button type="button" data-kind="shaft" aria-pressed="'+(p.kind==='shaft')+'">Вал</button></div></div>';
+  f+=isoWheel("field","Поле",p.kind==='hole'?holes:shafts,p.field)+isoWheel("grade","Квалитет",grades,p.grade);
+ }else{
+  f+='<div class="fitWheels37"><div><div class="fitHead37">Отверстие</div><div class="wheelPair37">'+isoWheel("hole","Поле",holes,p.hole)+isoWheel("hgrade","Квалитет",grades,p.hgrade)+'</div></div><div><div class="fitHead37">Вал</div><div class="wheelPair37">'+isoWheel("shaft","Поле",shafts,p.shaft)+isoWheel("sgrade","Квалитет",grades,p.sgrade)+'</div></div></div>';
+ }
+ let root=$('#isoFields');root.classList.toggle('pairISO',!one);root.innerHTML=f;
+ let n=$('#idiam');n.inputMode='decimal';n.autocomplete='off';n.enterKeyHint='done';n.onkeydown=e=>{if(e.key==='Enter')n.blur()};
+ function update(){lastNominal=n.value;root.querySelectorAll('input[type=hidden]').forEach(el=>p[el.id]=el.value);calcIso()}
+ root.querySelectorAll('.wheel37').forEach(w=>initIsoWheel(w,update));
+ if(one)root.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{
+  if(p.kind===b.dataset.kind)return;
+  p.kind=b.dataset.kind;p.field=p.kind==='hole'?p.field.toUpperCase():p.field.toLowerCase();
+  if(!(p.kind==='hole'?holes:shafts).includes(p.field))p.field=p.kind==='hole'?'H':'h';
+  lastNominal=n.value;renderIsoFields();root.querySelector('[data-kind="'+p.kind+'"]').focus({preventScroll:true});
+ });
+ n.addEventListener('input',update);n.addEventListener('change',update);update();
 }
 function compactResult(d,items,notes,chart){
 const one=isoMode==='single',p=isoPrefs,designation=lastNominal.replace('.',',')+' '+(one?p.field+p.grade:p.hole+p.hgrade+'/'+p.shaft+p.sgrade);

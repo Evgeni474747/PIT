@@ -238,7 +238,7 @@ body[data-view=thread] .crumb b{font-size:13px}
 #thread36 .thLimit36 tbody th small{max-height:none;line-height:1.15}
 #thread36 .thChamferValues36>div{flex-wrap:nowrap}
 }
-</style><style>/* PIT v37: inline, touch-scrollable ISO selectors */
+</style><style>/* PIT v38: inline, touch-scrollable ISO selectors */
 #isoFields input[type=hidden]{display:none!important}
 #isoFields .wheelField37{min-width:0}
 #isoFields .wheelFrame37{position:relative;overflow:hidden;border:1px solid #c7d7e0;border-radius:10px;background:#f6fafb;isolation:isolate;--wheel-row:32px}
@@ -270,7 +270,7 @@ body[data-view=thread] .crumb b{font-size:13px}
 <a href="#home" class="brand"><div class="brandmark"><span>П</span><span>И</span><span>Т</span></div><div class="brandtext">ООО «ПИТ»<small>ПРОМЫШЛЕННЫЕ ИННОВАЦИОННЫЕ ТЕХНОЛОГИИ</small></div></a>
 <div class="overline nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
 <nav id="nav" aria-label="Разделы"></nav>
-<div class="sidefoot"><div class="location"><span class="locdot"></span> г. Выкса</div><small>Промышленные инновационные<br>технологии</small><span class="side-version">Инженерный портал · v37</span></div>
+<div class="sidefoot"><div class="location"><span class="locdot"></span> г. Выкса</div><small>Промышленные инновационные<br>технологии</small><span class="side-version">Инженерный портал · v38</span></div>
 </aside><div id="mobileShade" aria-hidden="true"></div>
 <div class="main">
 <header class="topbar"><div class="top-left"><button id="menu" class="menu" aria-label="Меню">☰</button><span class="crumb">ПИТ <span>/</span> <b id="crumb">Рабочий стол</b></span></div><div class="top-right"><span class="top-date" id="date"></span><span class="tag">ЧПУ · CAM · ОТК</span></div></header>
@@ -659,7 +659,7 @@ const one=isoMode==='single',p=isoPrefs,designation=lastNominal.replace('.',',')
 const report='ПИТ · '+designation+'\n'+items.map(([k,x,u])=>k+' '+x+' '+u).join('\n')+(one?'':'\n'+notes);
 let layout=one?[[3,'Минимум'],[2,'Максимум'],[4,'Середина'],[1,'Нижнее откл.'],[0,'Верхнее откл.'],[5,'Допуск, мкм']]:[[0,'Отверстие min'],[1,'Отверстие max'],[2,'Вал min'],[3,'Вал max'],[4,'Зазор min'],[5,'Зазор max']];
 let out='<div class="isoLabel"><strong>'+esc(designation)+'</strong><span> '+(one?'мм · допуск в мкм':'мм')+'</span></div><div class="isoGrid">'+layout.map(([idx,k],i)=>'<div><span>'+k+'</span><b>'+items[idx][1]+'</b></div>').join('')+'</div>';
-if(!one)out+='<p class="fitStatus">'+notes+'</p>'+fold30('Схема посадки',chart);
+if(!one)out+='<p class="fitStatus">'+notes+'</p>'+('<details><summary>Схема посадки</summary>'+chart+'</details>');
 setOut('output',out,report)
 }
 function chartFit(h,s){let min=Math.min(h[0],s[0],0),max=Math.max(h[1],s[1],0),span=max-min||1;let pad=span*.15;min-=pad;max+=pad;span=max-min;let pct=x=>(x-min)/span*100;return '<div class="fit-chart"><div class="legend"><span><i></i>Отверстие</span><span><i class="shaft"></i>Вал</span><span>Пунктир: нулевая линия</span></div><div class="fit-axis"><div class="fit-zero" style="left:'+pct(0)+'%"></div><div class="fit-bar hole" style="left:'+pct(h[0])+'%;width:'+((h[1]-h[0])/span*100)+'%"></div><div class="fit-bar shaft" style="left:'+pct(s[0])+'%;width:'+((s[1]-s[0])/span*100)+'%"></div></div></div>'}

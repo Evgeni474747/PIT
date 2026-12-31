@@ -486,6 +486,31 @@ body[data-view=thread] .crumb b{font-size:13px}
 .coolInfo43 p{line-height:1.4;margin:5px 0 8px}
 @media(min-width:650px){.coolModes43{grid-template-columns:repeat(4,minmax(0,1fr))}.coolCard43{padding:16px}.coolHead43 h2{font-size:18px}.coolField43{font-size:14px}.coolInput43{min-height:50px}.coolAmount43{padding:16px}.coolAmountLabel43{font-size:15px}}
 @media(max-width:370px){.coolCard43{padding:8px}.coolModes43 button{font-size:13px}.coolHead43 h2{font-size:14px}.coolField43{font-size:11px}.coolInput43 input{font-size:18px!important}.coolActions43 button{padding:5px 8px;font-size:12px}}
+</style><style>
+.drillBox45,.rec45{border:1px solid #c9ded8;border-radius:12px;background:#f3faf7;padding:9px;margin:9px 0;color:#153a3b}
+.drillBox45 h3{margin:0 0 7px!important;font-size:16px!important;color:#135b52}
+.drillGrid45{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.drillCell45{background:#fff;border:1px solid #d5e5e0;border-radius:8px;padding:8px;display:grid;gap:3px;min-width:0}
+.drillCell45:only-child{grid-column:1/-1}
+.drillCell45 span,.recInfo45 small{font-size:12px;color:#405d66;font-weight:600}
+.drillCell45 b{font-size:22px;line-height:1.15;color:#075b50;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.drillCell45 small{font-size:11px;color:#54706d}
+.drillJump45{padding:7px 4px;line-height:1.2;font-size:12px;font-weight:700;color:#20556e;background:#fff;border:1px solid #c9ded8;border-radius:7px;min-height:34px}
+.drillBox45 details,.rec45 details{font-size:12px;margin:7px 0 0;line-height:1.4;color:#405d66}
+.drillBox45 summary,.rec45 summary{cursor:pointer;font-weight:600}
+.drillBox45 p,.rec45 p{margin:6px 0}
+.rec45{margin:0 0 8px;padding:8px}
+.recTop45{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:end}
+.recTop45 label{display:block;font-size:12px;font-weight:700;margin-bottom:3px;color:#405d66}
+.recTop45 select{width:100%;min-height:37px;font-size:16px;padding:6px 20px 6px 7px;background:#fff;border:1px solid #c9ded8;border-radius:7px;color:#183748}
+.recTop45 button{min-height:37px;border:0;border-radius:7px;padding:7px 10px;background:#0e655c;color:#fff;font-size:13px;font-weight:750}
+.recTop45 button:disabled{opacity:.5;cursor:not-allowed}
+.recInfo45{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.recInfo45>div{background:white;border:1px solid #d5e5e0;border-radius:7px;padding:5px 7px;display:grid;gap:2px;min-width:0}
+.recInfo45 b{font-size:18px;color:#075b50;line-height:1.2;overflow-wrap:anywhere}
+@media(max-width:480px){.drillCell45 b{font-size:19px}.drillBox45,.rec45{padding:7px}.recInfo45 b{font-size:16px}.recTop45 select{font-size:16px}}
+.recTool45{display:flex;gap:4px;margin-bottom:6px}.recTool45 button{flex:1;background:#fff;border:1px solid #c9ded8;border-radius:6px;padding:5px;font-size:12px;color:#36525b;font-weight:600}.recTool45 button[aria-pressed=true]{background:#dcefe9;border-color:#368276;color:#075b50}
+
 </style></head>
 <body>
 <div class="layout">
@@ -493,7 +518,7 @@ body[data-view=thread] .crumb b{font-size:13px}
 <a href="#home" class="brand"><div class="brandmark"><span>П</span><span>И</span><span>Т</span></div><div class="brandtext">ООО «ПИТ»<small>ПРОМЫШЛЕННЫЕ ИННОВАЦИОННЫЕ ТЕХНОЛОГИИ</small></div></a>
 <div class="overline nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
 <nav id="nav" aria-label="Разделы"></nav>
-<div class="sidefoot"><div class="location"><span class="locdot"></span> г. Выкса</div><small>Промышленные инновационные<br>технологии</small><span class="side-version">Инженерный портал · v44</span></div>
+<div class="sidefoot"><div class="location"><span class="locdot"></span> г. Выкса</div><small>Промышленные инновационные<br>технологии</small><span class="side-version">Инженерный портал · v45</span></div>
 </aside><div id="mobileShade" aria-hidden="true"></div>
 <div class="main">
 <header class="topbar"><div class="top-left"><button id="menu" class="menu" aria-label="Меню">☰</button><span class="crumb">ПИТ <span>/</span> <b id="crumb">Рабочий стол</b></span></div><div class="top-right"><span class="top-date" id="date"></span><span class="tag">ЧПУ · CAM · ОТК</span></div></header>
@@ -549,7 +574,7 @@ const thrAllowed=(s)=>s!==null&&s!==undefined&&Number.isFinite(s);
 const thrRow=(name,base,lo=null,hi=null,comment="")=>({name,base,min:thrAllowed(lo)?thrRound(base+lo,6):null,max:thrAllowed(hi)?thrRound(base+hi,6):null,comment});
 const thrExt=(name,base,width,offset=0,comment="")=>thrRow(name,base,thrAllowed(width)&&thrAllowed(offset)?(offset-width)/1000:null,thrAllowed(width)&&thrAllowed(offset)?offset/1000:null,comment);
 const thrInt=(name,base,width,offset=0,comment="")=>thrRow(name,base,thrAllowed(width)&&thrAllowed(offset)?offset/1000:null,thrAllowed(width)&&thrAllowed(offset)?(offset+width)/1000:null,comment);
-let thrType="M",thrSide="ext",thrMode="auto";
+let thrType="M",thrSide="int",thrMode="auto";
 const thMemory40={};
 function thSave40(){
  const key=thrType+'/'+thrMode,old=thMemory40[key]||{};
@@ -694,6 +719,105 @@ let report='Фаски: '+rows.map(([n,v])=>n+' — '+fmt(v)).join('; ')+'\n'+so
 return {report,html:'<div class="thChamfer36"><div class="thChamferLabel36"><strong>Фаска z, мм</strong><small>'+ (source?'ГОСТ 10549-80':'По стандарту / чертежу') +'</small></div><div class="thChamferValues36">'+rows.map(([n,v])=>'<div><span>'+esc(n.replace(" резьба",""))+'</span><strong>'+esc(fmt(v))+'</strong></div>').join("")+'</div><details class="th-deviations36"><summary>Условия и источник фаски</summary><p>'+esc(source+' '+note)+'</p><p>Размер z в мм. При отсутствующем табличном шаге значение не интерполируется. <a href="https://normadocs.ru/gost_10549-80" target="_blank" rel="noopener">ГОСТ 10549-80 ↗</a></p></details></div>'};
 }
 
+const drillSource45='https://www.gewindebohrer.de/en/service/technische-daten/tap-drill-sizes';
+const cutTapM45={'1/0.25':.75,'1.2/0.25':.95,'1.4/0.3':1.1,'1.6/0.35':1.25,'2/0.4':1.6,'2.5/0.45':2.05,'3/0.5':2.5,'3.5/0.6':2.9,'4/0.7':3.3,'4.5/0.75':3.7,'5/0.8':4.2,'6/1':5,'7/1':6,'8/1.25':6.8,'10/1.5':8.5,'12/1.75':10.2,'14/2':12,'16/2':14,'18/2.5':15.5,'20/2.5':17.5,'22/2.5':19.5,'24/3':21,'27/3':24,'30/3.5':26.5,'33/3.5':29.5,'36/4':32,'39/4':35,'42/4.5':37.5,'45/4.5':40.5,'48/5':43,'52/5':47,'56/5.5':50.5,'60/5.5':54.5,'64/6':58,'68/6':62,'3/0.35':2.65,'4/0.5':3.5,'5/0.5':4.5,'6/0.75':5.2,'8/1':7,'10/1':9,'10/1.25':8.8,'12/1':11,'12/1.25':10.8,'12/1.5':10.5,'14/1.25':12.8,'14/1.5':12.5,'16/1.5':14.5,'18/1.5':16.5,'20/1.5':18.5};
+const formM45={'2/0.4':1.85,'2.5/0.45':2.33,'3/0.5':2.8,'3.5/0.6':3.25,'4/0.7':3.7,'4.5/0.75':4.2,'5/0.8':4.65,'6/1':5.55,'8/1.25':7.45,'10/1.5':9.35,'12/1.75':11.25,'14/2':13.1,'16/2':15.1,'18/2.5':16.85,'20/2.5':18.85,'3/0.35':2.88,'4/0.5':3.8,'5/0.5':4.8,'6/0.75':5.7,'8/1':7.6,'10/1':9.6,'10/1.25':9.45,'12/1':11.6,'12/1.25':11.45,'12/1.5':11.35,'14/1.25':13.45,'14/1.5':13.35,'16/1.5':15.35,'18/1.5':17.35,'20/1.5':19.35};
+const pipeTap45={
+G:{'1/8':8.8,'1/4':11.8,'3/8':15.25,'1/2':19,'3/4':24.5,'1':30.75,'1-1/4':39.5,'1-1/2':45.25,'1-3/4':51.2,'2':57,'2-1/4':63.1,'2-1/2':72.6},
+Rc:{'1/16':6.3,'1/8':8.3,'1/4':11.1,'3/8':14.5,'1/2':18.1,'3/4':23.5,'1':29.5,'1-1/4':38.25,'1-1/2':44.25,'2':56},
+Rp:{'1/16':6.55,'1/8':8.6,'1/4':11.5,'3/8':15,'1/2':18.5,'3/4':24,'1':30.25,'1-1/4':38.75,'1-1/2':44.75,'2':56.5},
+NPT:{'1/16':6.3,'1/8':8.5,'1/4':11.2,'3/8':14.5,'1/2':18,'3/4':23,'1':29,'1-1/4':38,'1-1/2':44,'2':56}};
+const inchTap45={UNC:[1.5,1.8,2.1,2.3,2.6,2.85,3.5,3.9,4.5,5.2,6.6,8,9.4,10.8,12.2,13.5,16.5,19.5,22.25,25,28.25,30.75,34,39.5,45,51.5,57.25,63.5,70,76.2],UNF:[1.3,1.6,1.9,2.1,2.4,2.7,3,3.5,4.1,4.7,5.5,6.9,8.5,9.9,11.5,12.9,14.5,17.5,20.25,23.25,26.5,29.5,32.5,36]};
+const formG45={'1/8':9.25,'1/4':12.55,'3/8':16.05,'1/2':20.10,'3/4':25.60};
+const formInch45={UNC:{'#4':2.55,'#5':2.9,'#6':3.15,'#8':3.8,'#10':4.35,'#12':5,'1/4':5.75,'5/16':7.3,'3/8':8.8,'7/16':10.25,'1/2':11.8,'9/16':13.3,'5/8':14.8,'3/4':17.85},UNF:{'#2':2.02,'#4':2.62,'#6':3.22,'#8':3.85,'#10':4.45,'1/4':5.95,'5/16':7.45,'3/8':9.05,'7/16':10.55,'1/2':12.15,'5/8':15.25,'3/4':18.35}};
+function drillData45(f,d,p,starts,side,mode,size,pipe){
+ if(side==='ext'||mode==='manual'||starts!==1)return {};
+ let cut=null,form=null,approx=false,taper=false;
+ if(f==='M'){let key=d+'/'+p;cut=cutTapM45[key]??Number((d-p).toFixed(3));approx=!Object.prototype.hasOwnProperty.call(cutTapM45,key);form=formM45[key]??null;}
+ else if(f==='UNC'||f==='UNF'){let idx=Number(size),a=THREAD_DATA[f.toLowerCase()][idx];cut=inchTap45[f][idx]??null;form=formInch45[f][a?.label.split('-')[0]]??null;}
+ else if(f==='G'||f==='R'||f==='NPT'){let type=f==='R'?pipe:f;cut=pipeTap45[type]?.[size]??null;form=f==='G'?formG45[size]??null:null;taper=type==='Rc'||type==='NPT';}
+ return {cut,form,approx,taper};
+}
+function threadDrill45(f,d,p,starts,rows){
+ if(thrSide==='ext')return {html:'',report:''};
+ let data=drillData45(f,d,p,starts,thrSide,thrMode,$('#thSize')?str('thSize'):'',$('#thRInt')?str('thRInt'):'Rc'),{cut,form,approx,taper}=data;
+ let minor=rows.find(r=>r.name.startsWith('D₁')),label='Сверло под резьбу',notice='',html='',report='';
+ const cell=(title,value,sub)=>'<div class="drillCell45"><span>'+esc(title)+'</span><b>'+esc(value)+'</b><small>'+esc(sub)+'</small></div>';
+ const diameter=v=>thrAllowed(v)?'Ø '+num(v,3)+' мм':'По паспорту';
+ if(thrMode==='manual'||starts!==1||['Tr','S'].includes(f)){
+  label='Подготовка отверстия';
+  let range=minor&&thrAllowed(minor.min)&&thrAllowed(minor.max)?num(minor.min,3)+'–'+num(minor.max,3)+' мм':minor&&thrAllowed(minor.base)?'Ø '+num(minor.base,3)+' мм':'По чертежу';
+  html=cell('D₁ готовой резьбы',range,'Базовый размер / пределы');
+  notice='Это размер готового профиля, не диаметр сверла. Подготовку отверстия и припуск уточните по чертежу и инструменту.';
+  report=label+': '+range+'\n'+notice;
+ }else{
+  html=cell('Режущий метчик',diameter(cut),approx?'Ориентир D − P':cut!==null?'По таблице инструмента':'Нет подтверждённого размера');
+  if(['M','UNC','UNF','G'].includes(f))html+=cell('Раскатной метчик',diameter(form),form!==null?'По таблице инструмента':'Уточните у изготовителя');
+  notice=taper?'Для конусной резьбы проверьте глубину подготовки, необходимость конической развёртки и положение калибра.':'Проверьте фактический диаметр отверстия и поле допуска. Для раскатника размер и пригодность материала — по паспорту.';
+  if(approx)notice='D − P — предварительный расчёт, не точное значение по ГОСТ. '+notice;
+  if(thrAllowed(cut)&&!taper&&minor&&thrAllowed(minor.min)&&thrAllowed(minor.max)&&(cut<minor.min-.0001||cut>minor.max+.0001))notice='Внимание: ориентир вне пределов D₁. Уточните изготовление отверстия у технолога. '+notice;
+  report=label+': '+diameter(cut)+(approx?' (D−P)':'')+'; раскатка: '+diameter(form)+'\n'+notice;
+  // Transfer only confirmed/estimated cutting tap geometry; no automatic machine settings.
+  if(thrAllowed(cut)&&!taper)html+='<button type="button" class="drillJump45" onclick="jumpThreadCut45(\'drill\','+cut+','+p+')">Режимы сверления →</button><button type="button" class="drillJump45" onclick="jumpThreadCut45(\'thread\','+d+','+p+')">Режимы метчика →</button>';
+ }
+ return {html:'<section class="drillBox45"><h3>'+label+'</h3><div class="drillGrid45">'+html+'</div><details><summary>Как выбрать размер</summary><p>'+esc(notice)+'</p><p><a href="'+drillSource45+'" target="_blank" rel="noopener">Таблицы VÖLKEL</a> · M: <a href="https://protect.gost.ru/gost/details/599146d2-32bd-4122-b486-9ca1e2a2a7d7" target="_blank" rel="noopener">ГОСТ 19257-73</a></p></details></section>',report};
+}
+function jumpThreadCut45(mode,d,p){
+ cutMode=mode;cutState[mode]={...cutState[mode],diam:String(Number(d.toFixed(5))),...(mode==='thread'?{pitch:String(Number(p.toFixed(6))),starts:'1'}:{})};
+ if(mode==='drill')cutDirection[mode]='forward';location.hash='cut';
+}
+const matNames45={steel:'Углеродистая сталь',alloy:'Легированная сталь',hard:'Сталь 25–37 HRC',inox:'Нержавеющая аустенитная',iron:'Серый чугун',al:'Алюминиевый сплав',copper:'Медь',brass:'Латунь',ti:'Титановый сплав',ni:'Никелевый жаропрочный сплав'};
+const millMat45={
+ steel:[300,600,[.001,.0015,.003,.006]],alloy:[150,500,[.0004,.0008,.0015,.0045]],hard:[125,200,[.0003,.0005,.001,.003]],inox:[150,300,[.0005,.001,.002,.003]],iron:[350,550,[.001,.0015,.003,.006]],al:[1120,1120,[.001,.002,.004,.008]],copper:[500,900,[.001,.002,.003,.006]],ti:[175,300,[.0005,.0008,.0015,.003]],ni:[60,100,[.0005,.001,.0015,.003]]};
+const drillNormal45=[.01,.025,.05,.055,.063,.08,.10,.13,.145,.16,.18,.20,.23,.24];
+const drillMat45={steel:[22,27,drillNormal45],alloy:[20,25,[.009,.02,.045,.05,.06,.075,.095,.125,.14,.15,.17,.21,.22,.23]],inox:[15,20,drillNormal45],iron:[15,20,drillNormal45],al:[45,50,[.02,.038,.063,.07,.076,.12,.16,.18,.20,.225,.25,.275,.30,.325]]};
+const carbideDrill45={steel:[90,90,[.1,.12,.15,.16,.21,.22,.26,.31]],alloy:[75,75,[.085,.102,.128,.136,.179,.187,.221,.264]],hard:[30,30,[.026,.035,.038,.041,.051,.064,.077,.089]],inox:[50,50,[.05,.075,.088,.1,.11,.13,.14,.17]],iron:[110,110,[.15,.185,.233,.28,.3,.335,.375,.45]],al:[250,250,[.15,.185,.233,.28,.3,.335,.375,.45]],copper:[160,160,[.1,.12,.15,.16,.21,.22,.26,.31]],brass:[160,160,[.1,.12,.15,.16,.21,.22,.26,.31]],ti:[30,30,[.034,.047,.051,.055,.068,.085,.102,.119]],ni:[25,25,[.034,.047,.051,.055,.068,.085,.102,.119]]};
+let drillTool45='hss';
+const carbideSource45=['Твердосплавное сверло PFERD U · 3–5D · внутр. СОЖ','PFERD','https://assets.pferd.com/pfd/products/pdfs/sct26-catalogue-web-au-en.pdf#page=60'];
+const carbideConditions45={steel:'Сталь 500–700 МПа',alloy:'Сталь 700–1000 МПа',hard:'Закалённая сталь до 50 HRC',inox:'Аустенитная 1.4301 / 1.4571',iron:'Серый чугун до 180 HB',al:'Al, Si ≤ 10%'};
+const currentMatTable45=mode=>mode==='drill'&&drillTool45==='carbide'?carbideDrill45:recTable45[mode];
+const currentRecSource45=mode=>mode==='drill'&&drillTool45==='carbide'?carbideSource45:recSources45[mode];
+const currentMatLabel45=(mode,k)=> (mode==='drill'&&drillTool45==='carbide'?carbideConditions45[k]:recConditions45[mode]?.[k])||matNames45[k];
+const tapMat45={steel:[50,60],alloy:[32,50],hard:[22,32],inox:[16,22],iron:[30,40],al:[32,50],copper:[22,40],brass:[50,65]};
+const turnMat45={steel:[150,250,.1,.4,.5,4],alloy:[150,250,.1,.4,.5,4],inox:[100,180,.1,.3,.5,3],iron:[100,200,.1,.5,.5,4]};
+const recSources45={mill:['Цельная твердосплавная фреза, переменная спираль','Toolmex','https://www.toolmex.com/customer/docs/tooling/cts_techreference.pdf#page=8'],drill:['Спиральное сверло HSS/HSSCo','Engineering Supplies','https://www.engineeringsupplies.co.uk/user/pdfs/0001%20cutting%20data.pdf'],thread:['Режущий метчик HSS','Clarkson-Osborn','https://clarkson-osborn.com/resources/technical-data/recommended-cutting-speeds/taps-hss/'],turn:['Твердосплавная пластина с покрытием','CNC57','https://cnc57.com/en/technical_information/turning-cutting-conditions-guide']};
+const recTable45={mill:millMat45,drill:drillMat45,turn:turnMat45,thread:tapMat45};
+const recMaterial45={mill:'steel',drill:'steel',turn:'steel',thread:'steel'};
+const recConditions45={mill:{alloy:'Легированная, 18–24 HRC',hard:'Сталь 25–37 HRC',ni:'Inconel / Monel',al:'Алюминиевые сплавы'},drill:{steel:'Сталь до 25 HRC',alloy:'Низколегированная, 25–35 HRC',al:'Al, Si < 12%'} ,thread:{steel:'Углеродистая до 250 HB',alloy:'Легированная до 250 HB',hard:'Легированная 250–350 HB',inox:'Аустенитная до 250 HB',iron:'Серый чугун 150–300 HB',al:'Нелегированный Al до 100 HB',copper:'Медь до 100 HB',brass:'Латунь до 200 HB'}};
+function recData45(mode,mat,d){
+ const a=currentMatTable45(mode)?.[mat];if(!a)return null;
+ let vc=[a[0],a[1]],feed=null,range=null,depth=null,limitMsg='';
+ if(mode==='mill'||mode==='thread')vc=vc.map(x=>Math.round(x*.3048*10)/10);
+ if(mode==='mill'||mode==='drill'){
+  let ds=mode==='mill'?[3.175,6.35,12.7,25.4]:drillTool45==='carbide'?[3,4,5,6,8,10,12,16]:[1,2,3,4,5,6,7,8,10,12,14,16,18,20];
+  if(Number.isFinite(d)&&d>=ds[0]&&d<=ds[ds.length-1]){
+   let i=ds.findIndex((x,j)=>x<=d&&(j===ds.length-1||ds[j+1]>d));
+   feed=Number((a[2][i]*(mode==='mill'?25.4:1)).toFixed(5));limitMsg='Подача по ближайшему меньшему табличному Ø '+num(ds[i],3)+' мм.';
+  }else limitMsg='Подача в источнике дана для Ø '+ds[0]+'–'+ds[ds.length-1]+' мм; вне диапазона не подставляется.';
+ }else if(mode==='turn'){feed=a[2];range=[a[2],a[3]];depth=[a[4],a[5]];}
+ else limitMsg='Подача синхронна: ход резьбы × обороты.';
+ return {vc,feed,range,depth,limitMsg};
+}
+function renderRec45(){
+ const box=$('#rec45');if(!box)return;
+ let mode=cutMode,mat=recMaterial45[mode],d=cutN('diam'),data=recData45(mode,mat,d),source=currentRecSource45(mode);if(!data)return;
+ const r=(a,places=2)=>num(a[0],places)+(a[0]===a[1]?'':'–'+num(a[1],places));
+ const units=mode==='mill'?'мм/зуб':'мм/об';
+ const feedText=mode==='thread'?'По шагу':data.range?r(data.range,4)+' '+units:data.feed!==null?num(data.feed,5)+' '+units:'—';
+ $('#recInfo45').innerHTML='<div><small>Vc, м/мин</small><b>'+r(data.vc,1)+'</b></div><div><small>'+(mode==='mill'?'fz':mode==='thread'?'Подача':'fn')+'</small><b>'+feedText+'</b></div>';
+ $('#recDetails45').innerHTML='<p>'+esc(source[0])+'. '+esc(data.limitMsg)+(data.depth?' ap: '+r(data.depth)+' мм.':'')+'</p><p>Это ориентир для указанного инструмента, не универсальный режим. Перед применением сверяйте марку, геометрию, покрытие, вылет, глубину, СОЖ и паспорт станка. При слабой установке или прерывистом резании — отдельный подбор. kc для мощности задаётся вручную.</p><a href="'+source[2]+'" target="_blank" rel="noopener">'+source[1]+' · исходные данные</a>';
+ $('#recApply45').disabled=!positive(d)||(mode!=='thread'&&data.feed===null)||(mode==='thread'&&(cutN('starts')!==1||d<=cutN('pitch')*2));
+ $('#recApply45').onclick=()=>{
+  saveCut();let state=cutState[mode];state.vc=String(data.vc[0]);if(mode!=='thread'){state.feed=String(data.feed);cutDirection[mode]='forward';}
+  cutting(); 
+ };
+}
+function bindRecTool45(){document.querySelectorAll('[data-drill-tool]').forEach(b=>b.onclick=()=>{saveCut();drillTool45=b.dataset.drillTool;if(!currentMatTable45('drill')[recMaterial45.drill])recMaterial45.drill='steel';cutting()});}
+function buildRec45(){
+ if(!cuttingModes())return '';
+ let m=cutMode;return '<section id="rec45" class="rec45">'+(m==='drill'?'<div class="recTool45"><button type="button" data-drill-tool="hss" aria-pressed="'+(drillTool45==='hss')+'">HSS / HSSCo</button><button type="button" data-drill-tool="carbide" aria-pressed="'+(drillTool45==='carbide')+'">Твёрдый сплав</button></div>':'')+'<div class="recTop45"><div><label for="recMat45">Материал · режимы</label><select id="recMat45" aria-label="Обрабатываемый материал">'+Object.keys(currentMatTable45(m)).map(k=>'<option value="'+k+'" '+(recMaterial45[m]===k?'selected':'')+'>'+esc(currentMatLabel45(m,k))+'</option>').join('')+'</select></div><button id="recApply45" type="button">Подставить</button></div><div id="recInfo45" class="recInfo45"></div><details><summary>'+esc(currentRecSource45(m)[0])+' · условия</summary><div id="recDetails45"></div></details></section>';
+}
+
 function thCalc(){
 thSync40();thSave40();
 let f=thrType,t=THREAD_TYPES.find(x=>x[0]===f),d=val("thD"),p=val("thP"),starts=$("#thStarts")?val("thStarts"):1,hand=str("thHand"),ext=[],int=[],notes=[],extra=[],label=f;
@@ -773,9 +897,10 @@ let digits=["UNC","UNF","NPT"].includes(f)?5:3,fmt=v=>thrAllowed(v)?fixed(v,digi
 let table=(title,rows)=>'<section class="thGroup36"><h3>'+esc(title)+'</h3>'+(rows.length?'<table class="thLimit36"><thead><tr><th>Диаметр</th><th>Мин.</th><th>Макс.</th><th>Середина</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row"><b>'+esc(r.name.split(" · ")[0])+' · '+esc((r.name.split(" · ")[1]||"").split(" ")[0].replace("(базовый)",""))+'</b><small>'+esc(!thrAllowed(r.min)&&!thrAllowed(r.max)?'Баз. '+fmt(r.base):r.comment||"")+'</small></th><td>'+fmt(r.min)+'</td><td>'+fmt(r.max)+'</td><td>'+fmt(thrAllowed(r.min)&&thrAllowed(r.max)?(r.min+r.max)/2:null)+'</td></tr>').join("")+'</tbody></table><details class="th-deviations36"><summary>Номиналы и отклонения</summary><table class="thLimit36"><thead><tr><th>Диаметр</th><th>Базовый</th><th>Нижнее</th><th>Верхнее</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+esc(r.name.split(" · ")[0])+'</th><td>'+fmt(r.base)+'</td><td>'+sgn(thrAllowed(r.min)?r.min-r.base:null)+'</td><td>'+sgn(thrAllowed(r.max)?r.max-r.base:null)+'</td></tr>').join("")+'</tbody></table></details>':'<div class="notice">Введите номинал и отклонения.</div>')+'</section>';
 let gap="",e2=ext.find(r=>r.name.startsWith("d₂")),i2=int.find(r=>r.name.startsWith("D₂"));
 if(thrSide==="both"&&e2&&i2&&[e2.min,e2.max,i2.min,i2.max].every(thrAllowed))gap='<div class="th-clearance"><h3>Разность средних диаметров</h3>'+metrics([["Минимум",fixed(i2.min-e2.max,digits),"мм"],["Максимум",fixed(i2.max-e2.min,digits),"мм"]])+'<p class="muted">Расчётная диаметральная разность; не заменяет оценку свинчиваемости.</p></div>';
+let drill=threadDrill45(f,d,p,starts,int);
 let chamfer=thChamfer(f,p,starts);
 let report="ООО ПИТ · Резьбы\n"+label+"\n"+t[2]+"\nШаг "+num(p)+" мм; ход "+num(p*starts)+" мм\n"+groups.map(([name,rows])=>name+"/ мм\n"+rows.map(r=>r.name+": "+fmt(r.base)+"; min "+fmt(r.min)+"; max "+fmt(r.max)+"; откл. "+sgn(thrAllowed(r.min)?r.min-r.base:null)+" / "+sgn(thrAllowed(r.max)?r.max-r.base:null)).join("\n")).join("\n\n")+"\n"+notes.join("\n");
-setOut("thOut",'<div class="thResultTop36"><strong>'+esc(label)+'</strong><span>P '+num(p,4)+' мм'+(starts>1?' · ход '+num(p*starts,4)+' мм':'')+'</span></div>'+chamfer.html+groups.map(x=>table(...x)).join("")+(extra.length?'<details class="th-deviations36"><summary>Дополнительные размеры</summary>'+metrics(extra)+'</details>':'')+(gap?'<details class="th-deviations36"><summary>Разность средних диаметров</summary>'+gap+'</details>':'')+(noFields?'<div class="thNotice36">«—» — предел не задан или отсутствует в таблице.</div>':'')+'<details class="th-deviations36"><summary>Нормативные примечания</summary>'+notes.map(x=>'<p>'+esc(x)+'</p>').join("")+'</details>',report+'\n'+chamfer.report);
+setOut("thOut",'<div class="thResultTop36"><strong>'+esc(label)+'</strong><span>P '+num(p,4)+' мм'+(starts>1?' · ход '+num(p*starts,4)+' мм':'')+'</span></div>'+drill.html+chamfer.html+groups.map(x=>table(...x)).join("")+(extra.length?'<details class="th-deviations36"><summary>Дополнительные размеры</summary>'+metrics(extra)+'</details>':'')+(gap?'<details class="th-deviations36"><summary>Разность средних диаметров</summary>'+gap+'</details>':'')+(noFields?'<div class="thNotice36">«—» — предел не задан или отсутствует в таблице.</div>':'')+'<details class="th-deviations36"><summary>Нормативные примечания</summary>'+notes.map(x=>'<p>'+esc(x)+'</p>').join("")+'</details>',report+'\n'+drill.report+'\n'+chamfer.report);
 
 let old=$("#thCheckDim").value;$("#thCheckDim").innerHTML=thrCheckRows.map((r,j)=>'<option value="'+j+'">'+esc(r.label)+'</option>').join("");if(old!==""&&Number(old)<thrCheckRows.length)$("#thCheckDim").value=old;
 thCheck();
@@ -827,7 +952,7 @@ const cutN=(id)=>{let e=$('#'+id);if(!e)return NaN;let t=e.value.trim().replace(
 function cf(id,label,value,unit,opts={}){return fld(id,label,value,unit,{type:'text',...opts})}
 const cuttingModes=()=>['mill','turn','drill','thread'].includes(cutMode);
 function cutting(){
-page("Режимы резания","Расчёт подачи, оборотов и времени обработки.",'<div id="cutCompact"><div class="cutNav"><label for="cutSelect">Операция</label><select id="cutSelect">'+cutTabs.map(([k,t])=>'<option value="'+k+'" '+(k===cutMode?'selected':'')+'>'+t+'</option>').join('')+'</select></div><section class="cutCard">'+(['mill','turn','drill'].includes(cutMode)?'<div id="cutDirect" class="cutDirect"><button data-dir="forward" aria-pressed="'+(cutDirection[cutMode]==='forward')+'">По Vc и подаче</button><button data-dir="reverse" aria-pressed="'+(cutDirection[cutMode]==='reverse')+'">По S и F</button></div>':'')+'<div id="cutFields" class="cutFields"></div><div id="output" aria-live="polite"></div><details id="cutAdvanced"><summary id="cutAdvLabel">Дополнительные данные</summary><div id="cutExtra" class="cutFields"></div><p class="cutMuted">Значения по умолчанию приведены для примера. Укажите ограничения своего станка и данные инструмента.</p></details><div class="cutActions"><button class="button secondary small" id="resetCut">Сбросить</button><button class="button secondary small" id="copyCut">Копировать расчёт</button></div></section><details class="details"><summary>Формулы и методика</summary><div id="cutFormula"></div></details></div>');
+page("Режимы резания","Расчёт подачи, оборотов и времени обработки.",'<div id="cutCompact"><div class="cutNav"><label for="cutSelect">Операция</label><select id="cutSelect">'+cutTabs.map(([k,t])=>'<option value="'+k+'" '+(k===cutMode?'selected':'')+'>'+t+'</option>').join('')+'</select></div><section class="cutCard">'+(['mill','turn','drill'].includes(cutMode)?'<div id="cutDirect" class="cutDirect"><button data-dir="forward" aria-pressed="'+(cutDirection[cutMode]==='forward')+'">По Vc и подаче</button><button data-dir="reverse" aria-pressed="'+(cutDirection[cutMode]==='reverse')+'">По S и F</button></div>':'')+buildRec45()+'<div id="cutFields" class="cutFields"></div><div id="output" aria-live="polite"></div><details id="cutAdvanced"><summary id="cutAdvLabel">Дополнительные данные</summary><div id="cutExtra" class="cutFields"></div><p class="cutMuted">Значения по умолчанию приведены для примера. Укажите ограничения своего станка и данные инструмента.</p></details><div class="cutActions"><button class="button secondary small" id="resetCut">Сбросить</button><button class="button secondary small" id="copyCut">Копировать расчёт</button></div></section><details class="details"><summary>Формулы и методика</summary><div id="cutFormula"></div></details></div>');
 $('#cutSelect').onchange=e=>{saveCut();cutMode=e.target.value;cutting()};
 document.querySelectorAll('#cutDirect [data-dir]').forEach(b=>b.onclick=()=>{saveCut();let old=cutDirection[cutMode],to=b.dataset.dir,v=cutComputed[cutMode];if(v&&old!==to){let state=cutState[cutMode];if(to==='reverse'){state.speed=String(v.n);state.minute=String(Math.round(v.vf*10000)/10000)}else{state.vc=String(Math.round(v.actual*10000)/10000);state.feed=String(Math.round(v.f*1000000)/1000000)}}cutDirection[cutMode]=to;cutting()});
 $('#resetCut').onclick=()=>{delete cutState[cutMode];cutFields()};$('#copyCut').onclick=()=>{if($('#output').dataset.report)copy($('#output').dataset.report)};cutFields()
@@ -852,7 +977,7 @@ $('#cutFields').innerHTML=f;$('#cutExtra').innerHTML=extra;$('#cutAdvanced').hid
 $('#cutFormula').innerHTML='<div class="formula">'+esc(formula).replaceAll('\n','<br>')+'</div><p>Формулы: <a href="https://www.sandvik.coromant.com/en-gb/knowledge/machining-formulas-definitions" target="_blank" rel="noopener">Sandvik Coromant</a>. Мощность, момент и время расчётные. Время только рабочего хода, без ускорений, отводов, смены инструмента. При нарезании резьбы подача должна быть синхронизирована.</p>';
 if(cutState[cutMode])Object.entries(cutState[cutMode]).forEach(([k,v])=>{if($('#'+k))$('#'+k).value=v});
 document.querySelectorAll('#cutFields input,#cutExtra input').forEach(e=>{e.inputMode='decimal';e.autocomplete='off';e.enterKeyHint='done';e.onkeydown=x=>{if(x.key==='Enter')e.blur()}});
-$('#cutFields').oninput=$('#cutExtra').oninput=()=>{saveCut();calculateCut()};calculateCut()
+$('#cutFields').oninput=$('#cutExtra').oninput=()=>{saveCut();renderRec45();calculateCut()};if($('#recMat45'))$('#recMat45').onchange=e=>{recMaterial45[cutMode]=e.target.value;renderRec45()};bindRecTool45();renderRec45();calculateCut()
 }
 function cutError(msg){delete cutComputed[cutMode];$('#output').dataset.report='';err('output',msg);$('#copyCut').disabled=true}
 function cutResult(primary,secondary,warning,reportNotes){

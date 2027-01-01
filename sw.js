@@ -1,4 +1,4 @@
-const CACHE='pit-lock-v53';
+const CACHE='engineer-lock-v54';
 const entry=new URL('index.html',self.registration.scope).href;
 async function loadLocked(){
  const response=await fetch(entry,{cache:'no-store'});
@@ -12,7 +12,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const k of await caches.keys())if(k!==CACHE&&/^pit-(cnc|pwa|lock)-/.test(k))await caches.delete(k);
+ for(const k of await caches.keys())if(k!==CACHE&&/^(?:pit-(?:cnc|pwa|lock)|engineer-lock)-/.test(k))await caches.delete(k);
  await self.clients.claim();
 })()));
 self.addEventListener('fetch',e=>{

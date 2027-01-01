@@ -1,4 +1,4 @@
-const CACHE='pit-lock-v52';
+const CACHE='pit-lock-v53';
 const entry=new URL('index.html',self.registration.scope).href;
 async function loadLocked(){
  const response=await fetch(entry,{cache:'no-store'});

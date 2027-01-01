@@ -1,9 +1,9 @@
-const CACHE='pit-cnc-v48';
+const CACHE='pit-cnc-v49';
 const pictures=new URL('pictures46.js',self.registration.scope).href;
 const entry=new URL('index.html',self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const res=await fetch(entry,{cache:'reload'});
- if(!res.ok||!(await res.clone().text()).includes('Инженерный портал · v48'))throw Error('Release incomplete');
+ if(!res.ok||!(await res.clone().text()).includes('Инженерный портал · v49'))throw Error('Release incomplete');
  const cache=await caches.open(CACHE);
  await cache.put(entry,res);
  try{await cache.add(new Request(pictures,{cache:'no-cache'}))}catch{}

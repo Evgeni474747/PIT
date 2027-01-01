@@ -792,7 +792,7 @@ footer{padding:16px clamp(18px,3vw,48px);color:#607987;align-items:center;font-s
  .gRow46 input::placeholder{font-size:13px}.gMsg46 strong{font-size:15px}
  .resultActions46{padding-top:6px}
  .resultActions46 button{font-size:13px;gap:5px;min-height:38px}
- body[data-view=home] #app{padding:10px max(9px,env(safe-area-inset-right)) 14px max(9px,env(safe-area-inset-left))}
+ body[data-view=quick] #app{padding:10px max(9px,env(safe-area-inset-right)) 14px max(9px,env(safe-area-inset-left))}
  #thread36 .th-result40 .results-body{padding:8px}
  #thread36 .thResultTop36{padding:7px 9px;margin-bottom:7px}
  #thread36 .thread-settings .field label{font-size:12px}
@@ -861,6 +861,137 @@ footer{padding:16px clamp(18px,3vw,48px);color:#607987;align-items:center;font-s
  .gRow46 select,.gRow46 input{padding:5px}
 }
 
+</style><style>
+/* Homescreen. Keep the tool navigation available in a drawer instead of showing it twice. */
+.sitebrand47{display:none}
+body[data-view=home]{--max47:1120px;--pad47:max(24px,calc((100vw - var(--max47))/2));background-color:#f3f6f7}
+body[data-view=home] .layout{display:block}
+body[data-view=home] #sidebar{position:fixed;inset:0 auto 0 0;width:min(295px,86vw);height:100vh;height:100dvh;visibility:hidden;transform:translateX(-104%);transition:transform .19s,visibility .19s;overflow:auto;overscroll-behavior:contain}
+body[data-view=home] #sidebar.open{visibility:visible;transform:none;box-shadow:10px 0 30px #102c3c28}
+body[data-view=home] #sidebar.open~#mobileShade{display:block;position:fixed;inset:0;z-index:19;background:#071e2e77}
+body[data-view=home] .topbar{display:flex;align-items:center;padding:env(safe-area-inset-top) var(--pad47) 0;height:auto;min-height:calc(70px + env(safe-area-inset-top));position:relative;z-index:10;border-bottom:1px solid #dae5e8;background:#fff}
+body[data-view=home] .top-left{gap:16px}
+body[data-view=home] .topbar .menu{display:grid;place-items:center;min-height:44px;min-width:44px;margin-left:-10px;color:#234957;border-radius:9px}
+body[data-view=home] .menu svg{width:24px;height:24px}
+body[data-view=home] .topbar .crumb,body[data-view=home] #date{display:none}
+body[data-view=home] .topbar .top-right{display:flex;align-items:center;gap:14px;min-width:fit-content}
+body[data-view=home] #online46{font-weight:550;color:#43616f;font-size:14px;gap:10px}
+body[data-view=home] .sitebrand47{display:flex;align-items:center;gap:9px}
+.sitebrand47 svg{width:33px;height:37px}.sitebrand47 strong{letter-spacing:.025em;font-size:26px;line-height:1;font-weight:840}
+.sitebrand47 span{margin-left:7px;padding-left:16px;border-left:1px solid #d3e2e6;color:#55737f;font-size:15px;line-height:1.15;font-weight:530}
+body[data-view=home] #app{max-width:calc(var(--max47) + 48px);margin:0 auto;width:100%;padding:28px 24px 36px}
+body[data-view=home] footer{padding:10px var(--pad47) max(10px,env(safe-area-inset-bottom));line-height:1.35;color:#627986}
+.start47 .banner47{position:relative;isolation:isolate;border-radius:22px;padding:clamp(34px,3.8vw,48px) clamp(28px,4vw,48px);background:#102e41;color:#fff;box-shadow:inset 0 0 0 1px #0f3845}
+.drawing47{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 42% 140% at 79% 46%,#205365 0%,#123b4e 53%,transparent 100%),linear-gradient(112deg,#0d273a,#0d2f3f)}
+.drawing47:before{content:'';position:absolute;inset:0;opacity:.5;background-image:linear-gradient(to right,#73c5ce33 1px,transparent 1px),linear-gradient(to bottom,#73c5ce33 1px,transparent 1px),linear-gradient(to right,#7ed0d61f 1px,transparent 1px),linear-gradient(to bottom,#7ed0d61f 1px,transparent 1px);background-position:75% 55%;background-size:100px 100px,100px 100px,20px 20px,20px 20px;-webkit-mask-image:linear-gradient(90deg,transparent 20%,black 73%);mask-image:linear-gradient(90deg,transparent 20%,black 73%)}
+#app .hub47{display:block;position:absolute;width:50%;height:auto;top:50%;right:-1%;transform:translateY(-50%)}
+.start47 .headline47 h1{color:#fff;font-size:clamp(33px,3.8vw,46px);font-weight:730;line-height:1.08;letter-spacing:-.036em;margin:0}
+.start47 .headline47 p{font-size:clamp(16px,1.58vw,19px);font-weight:430;line-height:1.3;margin:10px 0 0;color:#c5dbe2}
+#lookupForm47{width:52%;margin:30px 0 0;position:relative;max-width:536px;z-index:2}
+.box47{display:flex;gap:10px;align-items:center;min-height:56px;padding:6px;border-radius:13px;border:1px solid #fff;background:white;box-shadow:0 6px 14px #06182816}
+.box47:focus-within{box-shadow:0 0 0 3px #4cdac2a6}
+.box47>.icon46{color:#406272;margin-left:10px;width:23px;height:23px}
+#lookup47{display:block;color:#102f3f;background:transparent;flex:1;min-width:0;width:100%;border:0;outline:none;border-radius:0;padding:5px 0;margin:0;font:inherit;font-size:17px;font-weight:480;line-height:1.3;letter-spacing:0;box-shadow:none}
+#lookup47::placeholder{font-size:16px;color:#5a7584;opacity:1}
+#lookupForm47 button{appearance:none;display:flex;align-items:center;justify-content:center;min-height:42px;padding:0;margin:0;border:0;border-radius:9px;background:transparent;color:#4b6a79}
+#lookupForm47 #send47{min-width:48px;color:white;background:#087766}
+#lookupForm47 #send47 svg{width:24px;height:24px}#lookupForm47 #reset47{min-width:34px}
+#options47{position:absolute;top:calc(100% + 7px);left:0;right:0;background:#fff;border-radius:13px;overflow:auto;max-height:300px;max-height:min(300px,47dvh);overscroll-behavior:contain;padding:5px;border:1px solid #c9dade;box-shadow:0 14px 30px #142b3930}
+#options47 p{margin:0;padding:10px 12px;color:#425d6c;font-size:15px}
+#lookupForm47 #options47 button{width:100%;border-radius:8px;min-height:50px;justify-content:flex-start;gap:13px;padding:9px 10px;color:#193949;font-size:16px;text-align:left;font-weight:620;line-height:1.25}
+#options47 small{display:block;color:#50707f;font-size:13px;font-weight:450;margin-top:3px}
+#options47 button>span{min-width:0;overflow-wrap:anywhere}
+#options47 button svg{color:#137869}#options47 button svg:last-child{margin-left:auto;width:17px}
+#lookupForm47 #options47 button:focus-visible{outline-offset:-2px;background:#edfaf6}
+.bar47{display:flex;align-items:center;justify-content:space-between;margin:24px 0 13px;gap:8px}
+.bar47 h2{color:#102f40;font-size:24px;line-height:1.25;margin:0;letter-spacing:-.024em;font-weight:730}
+#manual47{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:630;line-height:1.15;font-size:16px;color:#006e5e;border-radius:7px}
+#manual47 svg:last-child{width:17px}
+.tiles47{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.open47{position:relative;display:flex;flex-flow:column;align-items:flex-start;justify-content:flex-start;min-width:0;background:white;box-shadow:0 3px 8px #0a293405;border:1px solid #d9e4e6;padding:22px 24px 23px;border-radius:17px;color:#123142;transition:box-shadow .16s ease,border-color .16s ease,transform .16s ease;touch-action:manipulation}
+#app .open47 .symbol47{display:block;width:52px;height:52px;flex-shrink:0;margin-bottom:17px}
+#app .open47 .icon46{position:absolute;right:22px;top:23px;width:22px;height:22px;color:#66828f;stroke-width:1.7;transform:rotate(-45deg)}
+.open47 span{display:block;font-size:clamp(18px,1.92vw,22px);font-weight:680;letter-spacing:-.024em;line-height:1.2}
+.open47 small{display:block;margin-top:6px;color:#597482;font-size:clamp(14px,1.4vw,16px);font-weight:430;line-height:1.25}
+.open47:active{background:#e8f7f3}
+@media (hover:hover){
+ .open47:hover{transform:translateY(-2px);border-color:#5ab7a5;box-shadow:0 8px 18px #1343430e}
+ #app .open47:hover .icon46,#manual47:hover{color:#04806a}
+ #lookupForm47 #send47:hover{background:#095d53}
+ #lookupForm47 #options47 button:hover,body[data-view=home] .topbar .menu:hover{background:#e8f5f2}
+}
+@media (max-width:940px){
+ #lookupForm47{width:57%;margin-top:24px}
+ #app .hub47{right:-4%;width:48%}
+ .box47{gap:6px}.box47>.icon46{margin-left:5px;width:20px}
+ #lookup47::placeholder{font-size:15px}
+ .open47{padding:18px 16px}.open47 span{font-size:18px}
+ .tiles47{gap:12px}
+ #app .open47 .icon46{right:15px;top:18px}
+}
+@media(max-width:760px){
+ body[data-view=home]{--pad47:max(15px,env(safe-area-inset-left))}
+ body[data-view=home] .topbar{min-height:calc(56px + env(safe-area-inset-top));padding-right:max(16px,env(safe-area-inset-right))}
+ body[data-view=home] .top-left{gap:8px}
+ body[data-view=home] .sitebrand47{gap:6px}.sitebrand47 svg{width:27px;height:31px}.sitebrand47 strong{font-size:22px}
+ .sitebrand47 span{font-size:14px;margin-left:4px;padding-left:10px}
+ body[data-view=home] #online46{font-size:13px;gap:7px}
+ body[data-view=home] #app{padding:14px max(13px,env(safe-area-inset-right)) 22px max(13px,env(safe-area-inset-left))}
+ .start47 .banner47{padding:24px;border-radius:17px}
+ .start47 .headline47 h1{font-size:28px;max-width:55%}
+ .start47 .headline47 p{font-size:15px;margin-top:7px;max-width:55%}
+ #lookupForm47{width:64%;margin-top:20px}
+ #lookupForm47 #send47{min-width:41px;min-height:39px}
+ .box47{min-height:48px;padding:4px;border-radius:11px}
+ #lookup47{font-size:16px}
+ #app .hub47{width:48%;right:-6%;top:43%}
+ .tiles47{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .bar47{margin:12px 1px 5px}
+ .bar47 h2{font-size:20px}
+ #manual47{gap:6px;font-size:15px}
+ #manual47 svg{width:19px}
+ #app .open47 .symbol47{width:44px;height:44px;margin-bottom:12px}
+ .open47 small{font-size:14px}
+ .open47{border-radius:14px}
+}
+@media(max-width:600px){
+ .start47 .banner47{padding:18px 15px 15px}
+ .start47 .headline47 h1{font-size:clamp(23px,6.65vw,30px);max-width:7.8em;line-height:1.06}
+ .start47 .headline47 p{display:none}
+ #app .hub47{width:clamp(175px,57%,265px);top:29%;right:-5%}
+ .drawing47:before{background-size:60px 60px,60px 60px,12px 12px,12px 12px}
+ #lookupForm47{width:100%;max-width:none;margin-top:19px}
+ #lookup47::placeholder{font-size:clamp(13.5px,3.64vw,16px)}
+ #lookupForm47 #options47 button{font-size:15px;gap:9px}
+ .open47 small{display:none}
+ .open47{padding:14px 13px;min-height:119px}
+ .open47 span{font-size:clamp(15px,4.35vw,18px);line-height:1.17;letter-spacing:-.017em;max-width:100%;text-wrap:balance}
+ #app .open47 .symbol47{width:42px;height:42px;margin-bottom:11px}
+ #app .open47 .icon46{right:12px;top:13px;width:19px;height:19px}
+ .tiles47{gap:10px}
+ body[data-view=home] footer{font-size:11px;gap:20px}
+}
+@media(max-width:370px),(max-width:600px) and (max-height:675px){
+ body[data-view=home] #app{padding-top:10px;padding-bottom:12px}
+ .start47 .banner47{padding:14px 12px 12px}
+ #lookupForm47{margin-top:15px}
+ .bar47{margin:6px 0 3px}.bar47 h2{font-size:18px}
+ #manual47{font-size:14px}
+ .open47{padding:10px 11px;min-height:101px}
+ .open47 span{font-size:15px}
+ #app .open47 .symbol47{width:36px;height:36px;margin-bottom:8px}
+ .tiles47{gap:8px}
+}
+@media (max-width:354px){
+ #lookup47::placeholder{font-size:13px}.box47>.icon46{display:none}.box47{padding-left:12px}
+ #manual47 svg:last-child{display:none}
+ #app .hub47{right:-8%}
+ .sitebrand47 span{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-view=home] #sidebar,.open47{transition:none}
+}
+
 </style></head>
 <body>
 <div class="layout">
@@ -868,10 +999,10 @@ footer{padding:16px clamp(18px,3vw,48px);color:#607987;align-items:center;font-s
 <a href="#home" class="brand"><svg viewBox="0 0 42 46" width="39" height="43" aria-hidden="true"><path fill="#48dfbe" d="M21 0 41 11.5v23L21 46 1 34.5v-23z"/><path fill="#102c3c" d="M10 15h22v17h-5V20H15v12h-5z"/><path fill="#f3fffd" d="m18 23 6-1v3l-6 1zm0 5 6-1v3l-6 1zm0 5 6-1v2l-3 3-3-2z"/></svg><strong>ПИТ</strong><span>Выкса</span></a>
 
 <nav id="nav" aria-label="Разделы"></nav>
-<div class="sidefoot"><div class="location"><span class="locdot"></span> г. Выкса</div><small>Промышленные инновационные<br>технологии</small><span class="side-version">Инженерный портал · v46</span></div>
+<div class="sidefoot"><div class="location"><span class="locdot"></span> г. Выкса</div><small>Промышленные инновационные<br>технологии</small><span class="side-version">Инженерный портал · v47</span></div>
 </aside><div id="mobileShade" aria-hidden="true"></div>
 <div class="main">
-<header class="topbar"><div class="top-left"><button id="menu" class="menu" aria-label="Меню">☰</button><span class="crumb"><a class="pitHome46" href="#home">ПИТ</a> <b id="crumb">Быстрый расчёт</b></span></div><div class="top-right"><span id="date" class="top-date"></span><span id="online46"></span></div><a id="shortcut46" href="#home" aria-label="Быстрый поиск"></a></header>
+<header class="topbar"><div class="top-left"><button id="menu" class="menu" aria-label="Меню">☰</button><div class="sitebrand47"><svg viewBox="0 0 42 46" width="39" height="43" aria-hidden="true"><path fill="#48dfbe" d="M21 0 41 11.5v23L21 46 1 34.5v-23z"/><path fill="#102c3c" d="M10 15h22v17h-5V20H15v12h-5z"/><path fill="#f3fffd" d="m18 23 6-1v3l-6 1zm0 5 6-1v3l-6 1zm0 5 6-1v2l-3 3-3-2z"/></svg><strong>ПИТ</strong><span>Выкса</span></div><span class="crumb"><a class="pitHome46" href="#home">ПИТ</a> <b id="crumb">Главная</b></span></div><div class="top-right"><span id="date" class="top-date"></span><span id="online46"></span></div><a id="shortcut46" href="#home" aria-label="Быстрый поиск"></a></header>
 <main id="app"></main>
 <footer><span>ООО «Промышленные инновационные технологии» · Выкса</span><button class="link-button" id="info">О портале</button></footer>
 </div></div>
@@ -1296,6 +1427,7 @@ const tools=[
 {id:"iso",symbol:"H7",name:"Допуски и посадки",category:"МЕТРОЛОГИЯ",desc:"Предельные отклонения, размеры и зазоры по квалитетам ISO 286 / ГОСТ 25346.",label:"Рассчитать допуск"},
 {id:"cool",symbol:"%",name:"Концентрация СОЖ",category:"ПРОИЗВОДСТВО",desc:"Приготовление эмульсии, корректировка концентрации и показания рефрактометра.",label:"Рассчитать СОЖ",tone:"green"}];
 const paths46={
+ quick:'M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 6h8v3H8zM8 13h.2M12 13h.2M16 13h.2M8 17.5h.2M12 17.5h.2M16 17.5h.2',
  home:'M10 3H4a1 1 0 0 0-1 1v6h7zM21 3h-7v7h7zM3 14h7v7H3zM14 14h7v7h-7z',
  thread:'M9 2h6v4H9zM8 7v11l4 4 4-4V7M6 11l12-3M6 15l12-3M6 19l12-3',
  iso:'M3 5v13M21 5v13M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3M7 4h10M7 20h10',
@@ -1310,23 +1442,23 @@ const paths46={
  gauge:'M2 5v10h20V5H2zm4 0v5m4-5v3m4-3v5m4-5v3M5 19h14'
 };
 function icon46(id){return '<svg class="icon46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths46[id]+'"/></svg>'}
-const nav=[{id:'home',name:'Быстрый расчёт'},...['thread','iso','cut','nc','wear','cool'].map(id=>tools.find(t=>t.id===id))];
-$('#nav').innerHTML=nav.map((t,i)=>(i===1||i===4?'<div class="sect46">'+(i===1?'Расчёты':'В цехе')+'</div>':'')+'<a class="navlink" data-nav="'+t.id+'" href="#'+t.id+'">'+icon46(t.id)+t.name+'</a>').join('');
+const nav=[{id:'home',name:'Главная'},{id:'quick',name:'Быстрый расчёт'},...['thread','iso','cut','nc','wear','cool'].map(id=>tools.find(t=>t.id===id))];
+$('#nav').innerHTML=nav.map((t,i)=>(i===1||i===5?'<div class="sect46">'+(i===1?'Расчёты':'В цехе')+'</div>':'')+'<a class="navlink" data-nav="'+t.id+'" href="#'+t.id+'">'+icon46(t.id)+t.name+'</a>').join('');
 $('#menu').innerHTML=icon46('menu');
 $('#shortcut46').innerHTML=icon46('search');
 $('#date').textContent='ООО «ПИТ»  /  Выкса';
 function status46(){const el=$('#online46');el.textContent=navigator.onLine?'В сети':'Без сети';el.classList.toggle('away46',!navigator.onLine)}
 status46();window.addEventListener('online',status46);window.addEventListener('offline',status46);
 let focusFind46=false;
-function focus46(){const q=$('#job46');if(q){q.focus();q.select()}focusFind46=false}
+function focus46(){const q=$('#lookup47')||$('#job46');if(q){q.focus();q.select()}focusFind46=false}
 $('#shortcut46').onclick=()=>{focusFind46=true};
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['k','л'].includes(e.key.toLowerCase())&&!document.querySelector('dialog[open]')){e.preventDefault();if($('#job46'))focus46();else{focusFind46=true;location.hash='home'}}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['k','л'].includes(e.key.toLowerCase())&&!document.querySelector('dialog[open]')){e.preventDefault();if($('#lookup47')||$('#job46'))focus46();else{focusFind46=true;location.hash='home'}}});
 
 $("#menu").onclick=()=>$("#sidebar").classList.toggle("open");$("#info").onclick=()=>$("#about").showModal();$("#about .close").onclick=()=>$("#about").close();$("#about").addEventListener("click",e=>{if(e.target===$("#about"))$("#about").close()});
 let toastTimer;function toast(t){$("#toast").textContent=t;$("#toast").classList.add("visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("#toast").classList.remove("visible"),2300)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Скопировано")}catch{toast("Не удалось скопировать. Выделите текст вручную.")}}
 function download(name,data,type="text/plain;charset=utf-8"){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-function page(title,desc,content){$("#app").innerHTML='<div class="page-title"><a class="back" href="#home">Рабочий стол /</a><h1>'+title+'</h1><p>'+desc+'</p></div>'+content}
+function page(title,desc,content){$("#app").innerHTML='<div class="page-title"><a class="back" href="#home">Главная /</a><h1>'+title+'</h1><p>'+desc+'</p></div>'+content}
 function fld(id,label,value,unit="",opts={}){return '<div class="field '+(opts.full?'full':'')+'"><label for="'+id+'">'+label+'</label><div class="inputwrap"><input id="'+id+'" type="'+(opts.type||"number")+'" '+(opts.type==="text"?'':'step="any" min="'+(opts.min??0)+'"')+' value="'+esc(value)+'" '+(opts.placeholder?'placeholder="'+esc(opts.placeholder)+'"':'')+'>'+(unit?'<span class="unit">'+unit+'</span>':'')+'</div>'+(opts.hint?'<small>'+opts.hint+'</small>':'')+'</div>'}
 function sel(id,label,options,def,full=false){return '<div class="field '+(full?'full':'')+'"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+options.map(o=>{let [v,l]=Array.isArray(o)?o:[o,o];return '<option value="'+esc(v)+'" '+(String(v)===String(def)?"selected":"")+'>'+esc(l)+'</option>'}).join("")+'</select></div>'}
 function ta(id,label,value="",full=true){return '<div class="field '+(full?'full':'')+'"><label for="'+id+'">'+label+'</label><textarea id="'+id+'">'+esc(value)+'</textarea></div>'}
@@ -1429,7 +1561,7 @@ function summaryISO46(m){
 }
 const teaching46='Введите резьбу, размер с полем допуска или команду ЧПУ.';
 const quickExamples46=['М10×1,5','40 H7','40 H7/g6','G83','CYCL DEF 203'];
-const query46={text:'М10×1,5',side:'int'};
+const query46={text:'',side:'int'};
 let goLesson46=null;
 function lessons46(q){
  let n=norm(q),matches=cncLessons.filter(l=>l.a[2].split(/\s*\/\s*/).some(v=>norm(v)===n)||norm(l.a[2])===n||(/^\d+$/.test(n)&&norm(l.a[2])==='cycldef'+n));
@@ -1549,9 +1681,9 @@ function recentUI46(){
  $('#clear46').onclick=()=>{remember('recent46',[]);recentUI46()};
  host.querySelectorAll('[data-recent]').forEach(b=>b.onclick=()=>{const v=list[+b.dataset.recent];loadJob46(v.text,v.side)});
 }
-function addRecent46(m){
+function addRecent46(m,entered){
  if(!['iso','thread','nc'].includes(m?.type))return;
- let text=$('#job46').value.trim(),side=m.side||'int';
+ let text=(entered??$('#job46').value).trim(),side=m.side||'int';
  const entry={text,side,thread:m.type==='thread'};
  const old=readRecent46().filter(x=>x.text!==text||x.side!==side);
  remember('recent46',[entry,...old].slice(0,5));recentUI46();
@@ -1575,6 +1707,7 @@ function draw46(submit=false){
  const input=$('#job46'),host=$('#quickBody46');if(!host)return;
  query46.text=input.value;let m;
  $('#erase46').hidden=!input.value;
+ if(!input.value.trim()&&!submit){host.innerHTML='';return}
  try{m=parse46(query46.text,query46.side)}catch(e){m={type:'hint',text:e.message}}
  if(m.type==='hint'||m.type==='link'){
   const dest=m.type==='link'?m.id:null;
@@ -1613,7 +1746,166 @@ function draw46(submit=false){
  if($('#toThermal46'))$('#toThermal46').onclick=()=>{addRecent46(m);jumpThreadCut45('thermal',m.d,0)};
  if(submit)addRecent46(m);
 }
+// Orthographic view of a flanged hub. All dimensions below are SVG coordinates.
+function part47(){
+ const fmt=x=>+x.toFixed(2),k=.61,rx=r=>fmt(k*r),link=n=>'url(#p47'+n+')';
+ const gradient=(id,colors,dir='x2="0" y2="1"')=>'<linearGradient id="p47'+id+'" '+dir+'>'+colors.split(' ').map(v=>{let [at,c]=v.split(':');return '<stop offset="'+at+'%" stop-color="#'+c+'"/>'}).join('')+'</linearGradient>';
+ const defs=gradient('wall','0:527889 5:abd1dd 14:3b637a 24:94b5c5 31:d1e4eb 34:afcdd8 48:648fa5 55:416981 63:18384c 76:0d2639 87:254054 96:4c9ca3 100:1b555f')+
+ gradient('face','0:e9f8ff 19:9bbfce 42:d3e6ee 68:84a8bc 93:466e88 100:80c8cf','x1="0" y1="0" x2=".8" y2="1"')+
+ gradient('edge','0:efffff 21:92bfd0 35:f2fcff 54:8eaaba 66:284657 88:c4e6ed 100:62d7cd')+
+ gradient('rim','0:375873 25:8cb3c3 43:f6ffff 79:476779 100:80c5ce')+
+ gradient('inner','0:142737 32:14364a 49:2b4d60 63:34586e 84:71a0b0 100:c8e6e8')+
+ gradient('fade','0:000000 16:ffffff 90:ffffff 100:000000','x2="1" y2="0"');
+ function e(x,r,c='none',s='none',w=1,y=0){return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx(r)+'" ry="'+r+'" fill="'+(c.startsWith('@')?link(c.slice(1)):c)+'" stroke="'+(s.startsWith('@')?link(s.slice(1)):s)+'" stroke-width="'+w+'"/>'}
+ function meridian(x,r){return 'A'+rx(r)+' '+r+' 0 0 1 '+x+' '+r}
+ function wall(x,b,r,c='wall',s='none'){return '<path d="M'+x+' '+(-r)+'H'+b+meridian(b,r)+'H'+x+'A'+rx(r)+' '+r+' 0 0 0 '+x+' '+(-r)+'Z" fill="'+link(c)+'" stroke="'+s+'" stroke-width=".6"/>'}
+ function stage(x,b,r,n=5){
+  const marks=Array.from({length:Math.max(0,Math.floor((b-x)/3))},(_,j)=>'M'+fmt(b-j*3-1.6)+' '+(-r)+meridian(fmt(b-j*3-1.6),r)).join('');
+  return wall(b-1,b+1,r-1,'edge')+wall(x+1,b,r,'wall','#9dc6d6')+
+  '<path d="'+marks+'" fill="none" stroke="#09263e" opacity=".17" stroke-width=".62"/>'+
+  wall(x,x+3,r,'edge')+e(x,r,'@rim','#c9e6f4',.85)+e(x-1,r-2,'@face','#203e51',.7)+
+  '<g opacity=".17">'+Array.from({length:n},(_,i)=>e(x-1,r-4-i*2.7,'none','#214458',.6)).join('')+'</g>';
+ }
+ const holes=Array.from({length:8},(_,j)=>{
+  const a=(j+.5)*Math.PI/4,x=fmt(-1+rx(91)*Math.cos(a)),y=fmt(91*Math.sin(a));
+  return '<g transform="translate('+x+' '+y+')">'+e(0,11.8,'@rim','#557d91',.7)+e(.1,10.5,'@inner','#18394f',.7)+e(1.7,7.6,'#0d283b')+'</g>';
+ }).join('');
+ const dial=Array.from({length:48},(_,j)=>{
+  const a=j*Math.PI/24,r=j%3===0?142:137;
+  return 'M'+fmt(rx(134)*Math.cos(a))+' '+fmt(134*Math.sin(a))+'L'+fmt(rx(r)*Math.cos(a))+' '+fmt(r*Math.sin(a));
+ }).join('');
+ const blue='<g fill="none" stroke="#62dece" stroke-width=".9">'+
+ '<g opacity=".50" stroke-dasharray="14 4 2 4">'+e(0,130,'none','#72f2d9')+e(170,89,'none','#72f2d9')+'<path d="M0 -179V180M170 -130V135M-85 -84V89"/></g>'+
+ '<path d="'+dial+'" stroke-width="1" opacity=".65"/>'+
+ '<g opacity=".78"><path d="M-163 -113H-10M-163 113H-12M-152 -113V113M0 121V141M46 111V141M0 132H46M175 71V131M52 119H175M257 -79H146M257 79H146M246 -79V79"/>'+
+ '<path fill="#62dece" stroke="none" d="M-152 -113l-3 10h6zM-152 113l-3 -10h6zM0 132l10 -3v6zM46 132l-10 -3v6zM246 -79l-3 10h6zM246 79l-3 -10h6zM49 119l10 -3v6zM175 119l-10 -3v6z"/></g></g>';
+ let part=stage(147,175,59)+stage(137,147,56)+stage(112,137,59)+stage(43,112,79)+
+ wall(40,47,105)+stage(0,42,113,4)+e(-1,91,'none','#507680',.6)+holes+
+ stage(-10,0,66)+stage(-49,-10,61,3)+stage(-56,-49,55)+stage(-83,-56,52)+
+ e(-84,34,'@rim','#2c5368',.8)+e(-84,31.5,'@inner','#0e3548',1)+
+ '<path d="M-90 -30A19.2 31.5 0 1 1 -90 30Q-66 0 -90 -30" fill="#0b2333" opacity=".90"/>'+
+ '<g fill="none" stroke="#79f8df" stroke-width="1"><path d="M-244 0H-48M180 0H330" stroke-dasharray="19 5 2 5"/><path d="M-84 -12V12M-91 0H-77M133 35L177 83H267" /><circle cx="133" cy="35" r="3" fill="#65e4ca"/><circle cx="267" cy="83" r="3"/></g>';
+ return '<svg class="hub47" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280"><defs>'+defs+'<mask id="p47mask"><rect width="560" height="280" fill="url(#p47fade)"/></mask></defs><g mask="url(#p47mask)"><g transform="translate(237 149) rotate(-18)">'+blue+part+'</g></g></svg>';
+}
+
+const marks47={
+ thread:`<g transform="rotate(36 28 28)">
+ <path fill="#d0eeea" d="M19 18h18v27l-4 4H23l-4-4z"/>
+ <path fill="#f3faf9" d="M12 9l4-4h24l4 4v10H12z"/><path d="M12 10h32m-24 0v9m16-9v9"/>
+ <path stroke="#008774" stroke-width="2.75" d="M17 27l22-5m-22 12 22-5m-22 12 22-5m-21 12 21-5"/></g>`,
+ iso:`<path fill="#dcf5ee" d="M5 8h46v10l-6 6H5zm0 28h40l6 6v10H5z"/>
+ <path fill="#fff" d="M11 24h34v12H11l-5-6z"/><path d="M2 30h53" stroke-width="1.45" stroke-dasharray="7 3 2 3"/>
+ <path d="M11 9l-6 6m14-6L6 22M27 9L14 22M35 9L22 22m21-13L30 22M50 10 38 22M11 37l-6 6m14-6L6 50M27 37 14 50M35 37 22 50m21-13L30 50m18-10L38 50" stroke="#008774" stroke-width="1.55"/>`,
+ cut:`<g transform="rotate(32 28 28)"><path fill="#d9f3ed" d="M18 5h20v42l-4 4H18z"/><path fill="#fff" d="M18 5h20v17H18z"/><path d="M23 10v7m-5 5h20"/>
+ <path d="M18 24q14 6 14 27M26 22q10 3 12 14M18 34q6 4 7 17" stroke="#008774" stroke-width="2.8"/></g>
+ <path d="M43 32l7-1m-9 7 7 3m-13 2 3 6" stroke="#008774"/>`,
+ nc:`<rect x="3.5" y="6" width="49" height="37" rx="4" fill="#e1f6f1"/>
+ <rect x="8" y="11" width="33" height="26" rx="1.5" fill="#fff"/><path d="M46.5 13v.5m0 5v.5m0 13v2M21 43l-2 7h18l-2-7m-20 7h26"/>
+ <path stroke="#008774" stroke-width="2.7" d="M18 19l-5 5 5 5m13-10 5 5-5 5m-4-12-5 14"/>`,
+ wear:`<path fill="#d9f3ed" d="M5 11l29-6 5 4-6 29-29 6-1-3z"/><circle cx="19" cy="24" r="6" fill="white"/>
+ <path d="M41 39l11 11-3 3-11-11" fill="#d9f3ed"/><circle cx="32.5" cy="32.5" r="12.5" fill="#fff"/>
+ <path stroke="#008774" stroke-width="2.6" d="M26 39l2-11 5-1 1 4 6-4-2 9-12 3z"/>`,
+ cool:`<path d="M22 4C18 12 6.5 24 6.5 33a16 16 0 0 0 31 5c4-12-10-24-15.5-34Z" fill="#d8f6ee"/>
+ <path fill="none" stroke="#008774" stroke-width="2.8" d="M13 32q0 7 7 9"/>
+ <path fill="white" d="M38 43q-1-4 7-14 8 10 7 14a7 7 0 0 1-14 0Z"/>
+ <path d="M38 10h12m-12 6h7m-7 6h12" stroke="#008774"/>`
+};
+function mark47(id){return '<svg class="symbol47" width="56" height="56" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="#163c4d" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">'+marks47[id]+'</svg>'}
+
+const sections47 = [
+ ['thread','Резьбы и фаски','Допуски, диаметры и свёрла','резьба резьбы фаска фаски метчик сверло раскатник плашка шаг трубная дюймовая метрическая трапецеидальная упорная'],
+ ['iso','Допуски и посадки','Отверстие, вал, зазор и натяг','допуск посадка квалитет отверстие вал зазор натяг отклонение замер iso'],
+ ['cut','Режимы резания','Обороты, подача и время','режимы резание обороты скорость подача точение фрезерование сверление нагрев температура время'],
+ ['nc','Циклы и команды ЧПУ','Heidenhain, Siemens и Fanuc','циклы чпу команды стойки программирование коды cnc'],
+ ['wear','Диагностика износа','Фото дефектов и рекомендации','износ диагностика инструмент пластина кромка дефекты сколы трещины лунка нарост канавка'],
+ ['cool','Концентрация СОЖ','Приготовление, долив и замер','сож эмульсия вода концентрат концентрация долив замешивание смесь рефрактометр']
+];
+function choices47(text){
+ const raw=text.trim(), key=norm(raw);
+ const alias={хайденхайн:'Heidenhain',хайденхайнтнс:'Heidenhain',сименс:'Siemens',фанук:'Fanuc',фанукчпу:'Fanuc',фанак:'Fanuc'}[key];
+ if(!key)return [];
+ const section=x=>({id:x[0],title:x[1]});
+ const quick={id:'quick',title:'Быстрый расчёт',query:raw};
+ const parts=sections47.filter(x=>norm(x[1]).includes(key)||x[3].split(' ').some(s=>s.startsWith(key))).sort((a,b)=>Number(norm(b[1]).startsWith(key))-Number(norm(a[1]).startsWith(key)));
+ const result=parts.map(section);
+ if(norm('быстрый расчёт').startsWith(key)||key.startsWith('расч')||key.startsWith('кальк'))result.push({id:'quick',title:quick.title});
+ if(key.length<2)return result.slice(0,4);
+ // The launcher only shows destinations. Computing and rendering values belongs to #quick.
+ const dimension=/^(?:[MМSGR]|TR|NPT|UNC|UNF|RC|RP)\s*\d|^[Ø⌀Ф]?\s*\d+[.,\d]*\s*[A-ZА-Я]|^\S*\d.*(?:UNF|UNC)$/i.test(raw);
+ const command=/^(?:CYCL|CYCLE|[GMМ]0?\s*\d+|Q\d+|\d+$)/i.test(raw);
+ const ncText=typeof alias==='string'?alias:raw.replace(/^[мМ](?=\d)/,'M');
+ const lessons=lessons46(ncText).lessons;
+ const gThread=/^G(?:\s+\d|\d*\/)/i.test(raw);
+ const prefer=dimension&&(!command||gThread||/^[МM][1-9]/i.test(raw)&&COARSE.some(x=>x[0]===+raw.slice(1)));
+ if(prefer||dimension&&!lessons.length)result.unshift({...quick,detail:raw});
+ if(!gThread){
+  const ncRows=lessons.slice(0,4).map(l=>({id:'nc',title:l.a[2]+' · '+l.a[3],detail:l.a[0]+(l.a[1]==='turn'?' · Точение':l.a[1]==='mill'?' · Фрезерование':''),lesson:l,query:ncText}));
+  if(lessons.length>4)result.push({id:'nc',title:'Все совпадения в ЧПУ',detail:String(lessons.length),query:ncText});
+  result.push(...ncRows);
+ }
+ if(!result.length){
+  try{const item=parse46(raw);if(item.type==='link')result.push(section(sections47.find(x=>x[0]===item.id)));
+  else if(['thread','iso'].includes(item.type))result.push({...quick,detail:raw})}catch{}
+ }
+ return result.slice(0,5);
+}
+let submitQuick47=false;
+function open47(target){
+ if(target.id==='quick'){
+  query46.text=target.query||'';query46.side='int';submitQuick47=!!target.query;
+ }else if(target.id==='nc'&&target.query){
+  goLesson46=target.lesson||null;window.pitQuery=target.query;
+  addRecent46({type:'nc'},target.query);
+ }
+ location.hash=target.id;
+}
 function home(){
+ const app=$('#app');
+ app.innerHTML=`<section class="start47" aria-labelledby="heading47">
+ <div class="banner47">
+   <div class="drawing47" aria-hidden="true">${part47()}</div>
+   <div class="headline47"><h1 id="heading47">Инженерный портал</h1><p>Для операторов и технологов ЧПУ</p></div>
+   <form id="lookupForm47" autocomplete="off" role="search">
+    <div class="box47">${icon46('search')}<input id="lookup47" type="text" inputmode="search" aria-label="Поиск по разделам, размерам и командам ЧПУ" placeholder="Найти раздел, размер или цикл" maxlength="58" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="reset47" type="button" aria-label="Очистить поиск" hidden>${icon46('close')}</button><button type="submit" id="send47" aria-label="Найти">${icon46('arr')}</button></div>
+    <div id="options47" hidden></div>
+   </form>
+ </div>
+ <div class="bar47"><h2>Разделы</h2><a href="#quick" id="manual47">${icon46('quick')}Быстрый расчёт${icon46('arr')}</a></div>
+ <div class="tiles47">${sections47.map(([id,title,sub])=>`<a class="open47" href="#${id}" aria-label="${title}">${mark47(id)}${icon46('arr')}<span>${title}</span><small>${sub}</small></a>`).join('')}</div>
+ </section>`;
+ const form=$('#lookupForm47'),el=$('#lookup47'),pop=$('#options47'),reset=$('#reset47');
+ let list=[];
+ function closeList(){pop.hidden=true}
+ function renderList(force=false){
+  const q=el.value.trim();reset.hidden=!el.value;
+  list=choices47(q);
+  if(!q&&!force){closeList();return}
+  pop.innerHTML=list.length?list.map((v,i)=>'<button type="button" data-choice="'+i+'">'+icon46(v.id)+'<span>'+esc(v.title)+(v.detail?'<small>'+esc(v.detail)+'</small>':'')+'</span>'+icon46('arr')+'</button>').join(''):'<p role="status">'+(q?'Ничего не найдено. Проверьте обозначение или выберите раздел.':'Введите название раздела, размер с чертежа или код цикла.')+'</p>';
+  pop.hidden=false;
+  pop.querySelectorAll('button').forEach(b=>b.onclick=()=>open47(list[+b.dataset.choice]));
+ }
+ el.oninput=e=>{if(!e.isComposing)renderList()};
+ el.onfocus=()=>renderList();el.onclick=()=>{if(pop.hidden)renderList()};
+ form.onsubmit=e=>{e.preventDefault();renderList(true);if(list.length){
+  const first=list[0];
+  if(first.lesson&&list.length>1)open47({id:'nc',query:first.query});
+  else open47(first);
+ }else if(!el.value.trim()){el.focus();renderList(true)}};
+ reset.onclick=()=>{el.value='';renderList();el.focus()};
+ form.onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();el.focus();closeList();return}
+  if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();if(pop.hidden)renderList();
+  const items=[...pop.querySelectorAll('button')];if(!items.length||pop.hidden)return;
+  const ix=items.indexOf(e.target),next=ix+(e.key==='ArrowDown'?1:-1);
+  if(next<0||next>=items.length)el.focus();else items[next].focus();
+ };
+ form.addEventListener('focusout',e=>{if(e.relatedTarget&&form.contains(e.relatedTarget))return;setTimeout(()=>{if(!form.contains(document.activeElement))closeList()},150)});
+ $('#manual47').onclick=()=>{query46.text='';query46.side='int';submitQuick47=false};
+ if(focusFind46)focus46();
+}
+
+function quick47(){
  $('#app').innerHTML='<div class="work46"><form class="find46" id="find46"><div class="entry46">'+icon46('search')+'<input id="job46" type="text" aria-label="Резьба, допуск, посадка или цикл" maxlength="58" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Резьба, допуск или цикл" enterkeyhint="search" value="'+esc(query46.text)+'"><button type="button" aria-label="Очистить запрос" id="erase46">'+icon46('close')+'</button><button id="go46" aria-label="Найти"><span>Найти</span>'+icon46('arr')+'</button></div><div class="examples46"><span>Например</span>'+quickExamples46.map(v=>'<button type="button">'+v+'</button>').join('')+'</div></form><div id="quickBody46"></div><section id="recent46" hidden></section></div>';
  const el=$('#job46');
  el.oninput=e=>{if(!e.isComposing){query46.side='int';draw46()}};
@@ -1621,7 +1913,7 @@ function home(){
  $('#find46').onsubmit=e=>{e.preventDefault();el.blur();draw46(true)};
  $('#erase46').onclick=()=>{el.value='';query46.side='int';draw46();el.focus()};
  document.querySelectorAll('.examples46 button').forEach(b=>b.onclick=()=>{loadJob46(b.textContent)});
- draw46();recentUI46();
+ const submit=submitQuick47;submitQuick47=false;draw46(submit);recentUI46();
  if(focusFind46)focus46();
 }
 
@@ -2131,7 +2423,7 @@ function renderWear(scrollRail=true){
  bindPhoto();
  $('#wearCopy').onclick=()=>copy(w[1]+'\nПризнак: '+w[2]+'\nПричина: '+w[3]+'\nВлияние: '+w[4]+'\nПроверка: '+w[5]+'\nРежимы: '+w[6]+'\nИнструмент и СОЖ: '+w[7]+'\nРешение: '+w[8]);
 }
-const pages={home,cut:cutting,nc,wear:wear46,iso,thread:threadPage,cool:coolant};
+const pages={home,quick:quick47,cut:cutting,nc,wear:wear46,iso,thread:threadPage,cool:coolant};
 function route(){let id=location.hash.slice(1)||"home";if(!Object.prototype.hasOwnProperty.call(pages,id))id="home";document.querySelectorAll(".navlink").forEach(a=>{let active=a.dataset.nav===id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});$("#crumb").textContent=nav.find(x=>x.id===id).name;$("#sidebar").classList.remove("open");document.body.dataset.view=id;pages[id]();document.title=nav.find(x=>x.id===id).name+' · ПИТ';window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);route();
 

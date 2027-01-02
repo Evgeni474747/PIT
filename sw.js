@@ -1,4 +1,4 @@
-const CACHE='engineer-lock-v55';
+const CACHE='engineer-lock-v56';
 const entry=new URL('index.html',self.registration.scope).href;
 async function loadLocked(){
  const response=await fetch(entry,{cache:'no-store'});
